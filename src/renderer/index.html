@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>RR Checker</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 24px;
+        font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #0c0c0e; color: #e7e7ea;
+      }
+      h1 { font-size: 22px; margin: 0 0 2px; }
+      .sub { color: #9a9aa2; font-size: 13px; margin-bottom: 18px; }
+      label { display: block; font-size: 12px; color: #9a9aa2; margin: 12px 0 4px; }
+      input {
+        width: 100%; padding: 10px 12px; border-radius: 10px;
+        border: 1px solid #2a2a30; background: #151519; color: #fff; font-size: 14px; outline: none;
+      }
+      input:focus { border-color: #5b6cff; }
+      #code { letter-spacing: 6px; text-transform: uppercase; font-weight: 700; font-size: 18px; text-align: center; }
+      button {
+        width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 10px;
+        background: #5b6cff; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+      }
+      button:disabled { opacity: .5; cursor: default; }
+      .consent { font-size: 11px; color: #76767e; margin-top: 14px; line-height: 1.5; }
+      .bar { height: 8px; border-radius: 6px; background: #1d1d22; overflow: hidden; margin-top: 18px; display: none; }
+      .bar > i { display: block; height: 100%; width: 0; background: #5b6cff; transition: width .3s; }
+      #log {
+        display: none; margin-top: 14px; height: 200px; overflow: auto;
+        background: #131317; border: 1px solid #23232a; border-radius: 10px;
+        padding: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #b9b9c2; white-space: pre-wrap;
+      }
+      .err { color: #ff6b6b; font-size: 13px; margin-top: 10px; }
+
+      #waiting { display: none; flex-direction: column; align-items: center; gap: 12px; margin-top: 22px; }
+      .spinner {
+        width: 38px; height: 38px; border-radius: 50%;
+        border: 4px solid #23232a; border-top-color: #5b6cff;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .waiting-text { color: #9a9aa2; font-size: 13px; text-align: center; }
+
+      #question { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: #16161b; border: 1px solid #34343f; }
+      .q-text { font-size: 14px; margin-bottom: 8px; }
+      .q-text::before { content: "Вопрос администратора: "; color: #9a9aa2; }
+      #qSend { margin-top: 8px; }
+
+      #verdict { display: none; margin-top: 18px; padding: 16px; border-radius: 12px; text-align: center; font-size: 16px; font-weight: 600; }
+      .v-clean { background: #103025; color: #34d399; }
+      .v-suspicious { background: #332a10; color: #fbbf24; }
+      .v-cheater { background: #3a1414; color: #f87171; }
+    </style>
+  </head>
+  <body>
+    <h1>RR Checker</h1>
+    <div class="sub">Клиент проверки ПК на читы (Rust)</div>
+
+    <label for="code">Код проверки (от админа)</label>
+    <input id="code" maxlength="6" placeholder="XXXXXX" spellcheck="false" />
+
+    <button id="start">Начать проверку</button>
+    <div id="err" class="err"></div>
+
+    <div class="bar"><i id="fill"></i></div>
+
+    <div id="waiting">
+      <div class="spinner"></div>
+      <div class="waiting-text">Проверка завершена. Ожидаем решения администратора…</div>
+    </div>
+
+    <div id="question">
+      <div class="q-text" id="qText"></div>
+      <input id="qAnswer" placeholder="Ваш ответ…" spellcheck="false" />
+      <button id="qSend">Ответить</button>
+    </div>
+
+    <div id="verdict"></div>
+
+    <div id="log"></div>
+
+    <div class="consent">
+      Проверка собирает список запущенных процессов, исполняемые файлы в
+      пользовательских папках и системные артефакты запуска, затем отправляет их
+      админу для ручной проверки. Запускайте только по запросу администратора и с вашего согласия.
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
